@@ -82,7 +82,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(json.loads(rows[0][1]), payload["analysis"])
         self.assertEqual((rows[0][0], *rows[0][2:]), (TEXT, payload["comment"], "web", 1, "1", "pending"))
-        # A separate Python process proves storage isn't dependent on module memory.
+        # Um processo Python separado comprova que o armazenamento independe da memória do módulo.
         check = subprocess.run([sys.executable, "-c", "import sqlite3,sys; print(sqlite3.connect(sys.argv[1]).execute('SELECT count(*) FROM classification_reports').fetchone()[0])", self.database], capture_output=True, text=True, check=True)
         self.assertEqual(check.stdout.strip(), "1")
 
@@ -140,7 +140,7 @@ class ReportTests(unittest.TestCase):
         payload = report_payload()
         payload["analysis"]["axes"][0]["evidence"][0]["quote"] = "É preciso ampliar as liberdades civis. Uma ação política em português."
         self.assertEqual(self.client.post("/api/reports", json=payload).status_code, 201)
-        # The tokenizer can emit a whitespace-only final chunk; it remains part of the original snapshot.
+        # O tokenizador pode gerar um trecho final contendo apenas espaços em branco; ele continua fazendo parte da cópia original dos dados.
         payload = report_payload()
         payload["text"] += "\n "
         payload["analysis"]["chunks"].append({"index": 1, "text": "\n "})

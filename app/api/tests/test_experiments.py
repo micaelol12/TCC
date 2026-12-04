@@ -34,7 +34,7 @@ reports_route = importlib.import_module('app.routes.reports')
 
 def lab_settings(**changes):
     with patch.dict(os.environ, {}, clear=True):
-        # Isolated algorithm fixtures; production/Lab defaults come from the JSON.
+        # Dados de teste isolados do algoritmo; os valores padrão de produção e do Lab vêm do JSON.
         fixture = ExperimentConfig(chunk_strategy='sentencas').model_dump()
         fixture.update(changes)
         return Settings(app_env='lab', experimental_config_enabled=True, typesafe_key='test-secret-typesafe',

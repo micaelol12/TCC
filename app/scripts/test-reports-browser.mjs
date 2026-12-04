@@ -44,7 +44,7 @@ async function exerciseReport(page, text, origin) {
   assert.deepEqual(JSON.parse(await dialog.locator('pre').innerText()), analysisFixture('medium', text))
   await dialog.getByRole('button', { name: 'Cancelar', exact: true }).click()
   assert.equal(reports.length, initialReports)
-  // Escape dismisses before sending, with native focus restoration.
+  // A tecla Escape fecha o diálogo antes do envio, com restauração nativa do foco.
   await reportButton.click()
   await page.keyboard.press('Escape')
   assert.equal(await page.getByRole('dialog').count(), 0)
@@ -52,7 +52,7 @@ async function exerciseReport(page, text, origin) {
   assert.equal(reports.length, initialReports)
   await reportButton.click()
   dialog = page.getByRole('dialog', { name: 'Relatar problema na classificação' })
-  // Keyboard focus stays inside the native modal.
+  // O foco do teclado permanece dentro da janela modal nativa.
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab')
     assert(await dialog.evaluate(element => element.contains(document.activeElement)))
@@ -64,7 +64,7 @@ async function exerciseReport(page, text, origin) {
   await dialog.getByRole('textbox').fill(comment)
   await page.screenshot({ path: resolve(output, `${target}-${origin}-report-dialog.png`), fullPage: true })
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
-  // Simulate a lost response after acceptance; the retry must be identical.
+  // Simula a perda da resposta após a aceitação; a nova tentativa deve ser idêntica.
   reportBehavior = 'uncertain'
   await dialog.getByRole('button', { name: 'Enviar relato', exact: true }).click()
   await dialog.getByRole('alert').waitFor()
@@ -128,7 +128,7 @@ try {
   await panel.locator('#text-input').fill(extensionText)
   await panel.getByRole('button', { name: 'Analisar texto', exact: true }).click()
   await panel.getByRole('heading', { name: 'Quatro eixos', exact: true }).waitFor()
-  // Validate reports from restored history, rather than only from fresh results.
+  // Valida os relatos do histórico restaurado, além dos resultados recém-gerados.
   await panel.reload()
   await panel.getByRole('heading', { name: 'Quatro eixos', exact: true }).waitFor()
   await exerciseReport(panel, extensionText, 'extension')
@@ -146,7 +146,7 @@ try {
   await web.getByRole('button', { name: 'Fechar', exact: true }).click()
   await exerciseReport(web, originalText, 'web')
   assert.equal(analyses.length, 2, 'Report do site não deve classificar novamente')
-  // A desktop layout uses the same flow and restores history too.
+  // O layout para computador usa o mesmo fluxo e também restaura o histórico.
   await web.setViewportSize({ width: 1440, height: 1000 })
   await web.reload()
   await web.getByRole('button', { name: 'Fechar', exact: true }).click()

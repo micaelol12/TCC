@@ -35,7 +35,7 @@ export function hydrateSession(raw: unknown, mode: Mode = 'medium'): Session {
   fresh.seenCapture = typeof saved.seenCapture === 'string' ? saved.seenCapture : null
   fresh.seenAt = typeof saved.seenAt === 'number' && Number.isFinite(saved.seenAt) ? saved.seenAt : 0
   if (isDraft(saved.request)) {
-    // There is no HTTP task to resume in a newly loaded document.
+    // Não há tarefa HTTP para retomar em um documento recém-carregado.
     fresh.draft = { text: saved.request.text, title: saved.request.title, source: saved.request.source }
     fresh.showComposer = true
     fresh.notice = 'Análise interrompida ao fechar ou recarregar o painel. O texto foi preservado; envie novamente se desejar.'

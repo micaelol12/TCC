@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 import { analysisFixture, capabilities, experimentCapabilities } from '../shared/src/testing/fixtures.ts'
 import { scaleFixtures } from '../shared/src/testing/scaleFixtures.ts'
 
-// Exercise the actual app and unpacked extension with test-only API responses.
+// Testa o aplicativo real e a extensão descompactada com respostas da API exclusivas para testes.
 const output = resolve('test-results')
 mkdirSync(output, { recursive: true })
 const executablePath = process.env.BROWSER_EXECUTABLE || 'C:/Program Files/Google/Chrome/Application/chrome.exe'

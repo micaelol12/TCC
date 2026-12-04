@@ -1,4 +1,4 @@
-"""Expiring, per-session provider keys. Never serialized or written to the database."""
+"""Chaves dos provedores com validade limitada por sessão, nunca serializadas ou gravadas no banco de dados."""
 from dataclasses import dataclass, field
 from secrets import token_urlsafe
 from threading import Lock

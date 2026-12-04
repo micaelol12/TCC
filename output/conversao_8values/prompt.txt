@@ -1,0 +1,64 @@
+Ferramenta: image_gen integrada (geração e edição).
+
+Use case: infographic-diagram.
+Create ONE high-resolution polished educational infographic IN BRAZILIAN PORTUGUESE explaining the ACTUAL local API conversion from ordinal evaluation JSON into the 8values four bipolar percentage axes. It should be suitable for a university TCC figure: clean white background, dark navy typography, restrained teal accents, crisp perfectly readable text, no decorative imagery, no 3D, no fake logos. Landscape 3:2 composition with generous padding and clear reading order. All specified mathematical values and field names must be exact. Use a structured upper process with three numbered cards, a middle full-width mapping strip and bottom four real result bars. Need readable text at large size. Title: "Do JSON à escala do 8values". Subtitle: "Conversão implementada na API • Exemplo real do JSON fornecido".
+
+TOP ROW, three cards connected with clean arrows:
+Card 1 header "1  Ler o nível do trecho"
+monospace JSON excerpt (an excerpt, no fake surrounding fields):
+{
+  "axis": "economic",
+  "relevante": true,
+  "nivel": 3
+}
+small explanatory line: "Trecho relevante com nível definido."
+
+Card 2 header "2  Consultar a escala"
+monospace JSON excerpt:
+{
+  "chave": "polo_A_forte",
+  "codigo": 3,
+  "valor": 0.875
+}
+formula large: "Nota do trecho = valor × 100"
+example: "0,875 × 100 = 87,5"
+small note: "O código identifica o nível; valor define a nota."
+
+Card 3 header "3  Agregar por eixo"
+large formulas:
+"polo_a = média das notas válidas"
+"polo_b = 100 − polo_a"
+small note: "Todos os trechos válidos têm o mesmo peso."
+example: "Neste JSON: 1 trecho válido por eixo."
+small code result: '"pole_a": 87.5, "pole_b": 12.5'
+
+MIDDLE FULL-WIDTH STRIP header "Escala ordinal configurada: 9 níveis"
+Use an EXACT three-row, nine-column numeric mapping table, not a plot. Add row headers "Código", "valor", "Polo A (%)".
+Código: −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4
+valor: 0 | 0,125 | 0,25 | 0,375 | 0,5 | 0,625 | 0,75 | 0,875 | 1
+Polo A (%): 0 | 12,5 | 25 | 37,5 | 50 | 62,5 | 75 | 87,5 | 100
+At left small caption "Extremo B"; center "Sem posição"; right "Extremo A". Make it clear 0 code center is 50%, not no evidence.
+
+BOTTOM SECTION header "Resultado do JSON fornecido"
+Four horizontal bipolar stacked bars, arranged in 2 columns × 2 rows. All bars same full length 100%; A on LEFT, B on RIGHT. Use strong A segment / lighter B segment matching each row's palette. Teal for economic, blue for diplomatic, purple for civil, orange for society. Put exact pole labels and percentages ABOVE the bar so the small segment labels never collide. Include small italic or gray inline lookup before the result bar to tie the example to the ordinal table:
+"Econômico • nível +3 → valor 0,875"
+"Igualdade 87,5%" left, "Mercado 12,5%" right
+bar actual lengths 87.5 / 12.5
+"Diplomático • nível +2 → valor 0,75"
+"Globo 75%" left, "Nação 25%" right
+bar actual lengths 75 / 25
+"Civil • nível +3 → valor 0,875"
+"Liberdade 87,5%" left, "Autoridade 12,5%" right
+bar actual lengths 87.5 / 12.5
+"Social • nível +3 → valor 0,875"
+"Progresso 87,5%" left, "Tradição 12,5%" right
+bar actual lengths 87.5 / 12.5
+
+BOTTOM FOOTNOTE concise in small but legible type: "50/50 pode representar um trecho sem posição ou a média de posições opostas. Sem trechos válidos: pole_a e pole_b = null."
+Second bottom footnote: "Os percentuais representam posição no eixo; a confiança é avaliada separadamente."
+Source credit small: "Fonte: app/api/app/polarity.py (valor_nivel) e pipeline/aggregation.py (aggregate_axis)."
+
+Do not invent probabilities, do not present 87.5% as model confidence, do not suggest normalizing four axes together, do not compute score from code divided by 4, do not include irrelevant pipeline details. In JSON use decimal dot; in prose numeric labels use decimal comma. Ensure exact spelling including 8values, JSON, polo_a in formulas, pole_a in output JSON. Both field naming conventions differ as specified. Render a finished full infographic.
+
+Ajuste solicitado na edição: preservar conteúdo e layout, ajustando as divisões das barras para 87,5/12,5 e 75/25.
+

@@ -1,4 +1,4 @@
-"""Replay and edge cases for the experimental rule; no remote inference."""
+"""Reexecução e casos extremos da regra experimental, sem inferência remota."""
 import asyncio
 from copy import deepcopy
 import random
@@ -17,7 +17,7 @@ import test_experiments as experiments
 from test_pipeline import AXES, TEXT, FakeJev, FakeLlm, llm_payload
 
 
-# Recorded JEV distributions for the same 349-character nationalism definition.
+# Distribuições JEV registradas para a mesma definição de nacionalismo com 349 caracteres.
 FIVE = [.46, .37, .17, 0, 0]
 NINE = [.26, .28, .13, .01, .32, 0, 0, 0, 0]
 

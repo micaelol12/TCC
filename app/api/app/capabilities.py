@@ -1,4 +1,4 @@
-"""Describe analysis modes and Lab options without calling providers."""
+"""Descreve os modos de análise e as opções do Lab sem chamar os provedores."""
 
 from .analysis_defaults import configured_scales
 from .experiment_config import CONFIG_VERSION, config_ranges

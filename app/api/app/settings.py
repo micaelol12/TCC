@@ -1,4 +1,4 @@
-"""Validated server configuration; credentials never belong to analysis requests."""
+"""Configuração validada do servidor; as credenciais nunca fazem parte das requisições de análise."""
 from dataclasses import dataclass, field
 from pathlib import Path
 import os
@@ -51,7 +51,7 @@ def models(name):
 
 
 def algorithm_env(name, convert=str):
-    """An absent environment override leaves the JSON value in effect."""
+    """A ausência de substituição por variável de ambiente mantém o valor do JSON em vigor."""
     def read():
         """Lê e converte a variável do campo conforme a regra definida pela função externa."""
 

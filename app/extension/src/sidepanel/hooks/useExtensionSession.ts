@@ -59,7 +59,7 @@ export function useExtensionSession({ onCapture, onProfileLoaded }: SessionCallb
       }
     }
 
-    // Subscribe before reading to avoid losing a capture while hydrating.
+    // Registra os ouvintes antes da leitura para evitar a perda de capturas durante a restauração do estado.
     chrome.storage.onChanged.addListener(onStorage)
     chrome.runtime.onMessage.addListener(onMessage)
 
@@ -103,7 +103,7 @@ export function useExtensionSession({ onCapture, onProfileLoaded }: SessionCallb
   async function clearSession() {
     if (!isReadyRef.current || sessionRef.current.request) throw new Error('Aguarde ou cancele a análise antes de limpar o histórico.')
     const nextSession = reduceSession(sessionRef.current, { type: 'clear' })
-    // Wait for earlier saves and confirm the deletion before changing the screen.
+    // Aguarda as gravações anteriores e confirma a exclusão antes de alterar a tela.
     try {
       if (sessionStore.current) await sessionStore.current.save(nextSession)
       if (windowIdRef.current !== null) await chrome.storage.session.remove(captureKey(windowIdRef.current))

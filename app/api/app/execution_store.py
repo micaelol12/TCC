@@ -1,4 +1,4 @@
-"""Durable Lab execution records. No credentials, session tokens or provider errors."""
+"""Registros persistentes de execuções do Lab, sem credenciais, tokens de sessão ou erros dos provedores."""
 from contextlib import closing
 from datetime import datetime, timezone
 import json

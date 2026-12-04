@@ -52,7 +52,7 @@ export default function ReportDialog({ entry, client, origin }: { entry: Analysi
   /** Envia o relato com consentimento e preserva o identificador em novas tentativas do mesmo conteúdo. */
   async function send() {
     if (!consent || controller.current || receipt || Array.from(comment).length > REPORT_COMMENT_LIMIT) return
-    // Preserve the UUID and snapshot on retries, including an uncertain network outcome.
+    // Preserva o UUID e a cópia dos dados nas novas tentativas, inclusive quando o resultado do envio pela rede é incerto.
     if (!attempt.current || attempt.current.comment !== comment) attempt.current = buildReport(entry, origin, comment, crypto.randomUUID())
     const current = new AbortController(); controller.current = current
     setBusy(true); setError('')

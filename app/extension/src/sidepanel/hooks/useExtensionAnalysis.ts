@@ -25,7 +25,7 @@ export function useExtensionAnalysis({ session, capabilities, experimentConfig, 
     const analysisSnapshot = { ...current.draft, id: crypto.randomUUID(), owner: owner.current, mode: current.mode, startedAt: Date.now() }
     cancelRequested.current = false
     const started = session.updateSession({ type: 'begin', request: analysisSnapshot })
-    // Persist the in-flight snapshot before starting HTTP, so a reload can recover it.
+    // Persiste a cópia dos dados em processamento antes de iniciar o envio HTTP, permitindo recuperá-la após recarregar a página.
     try {
       await session.saveSnapshot(started)
     } catch {

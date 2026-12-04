@@ -1,0 +1,13 @@
+Ferramenta: ImageGen integrada.
+
+Redesign the previous infographic into a VERY SIMPLE compact academic figure in Portuguese. Remove ALL previous panels, JSON, explanations, formulas, colored bars, footnotes, and examples. Show ONLY a clean table on a pure white background, black text, thin light gray horizontal rules, generous white margins, no decoration, no gradients. Portrait or almost square layout. Title in modest bold font: "Nível do eixo → 8values". Exactly THREE columns, with headers "Nível do eixo", "Polo A (%)", "Polo B (%)". Exactly NINE rows with the following exact contents:
+−4 (B muito forte) | 0 | 100
+−3 (B forte) | 12,5 | 87,5
+−2 (B moderado) | 25 | 75
+−1 (B leve) | 37,5 | 62,5
+0 (sem posição) | 50 | 50
++1 (A leve) | 62,5 | 37,5
++2 (A moderado) | 75 | 25
++3 (A forte) | 87,5 | 12,5
++4 (A muito forte) | 100 | 0
+Use a readable simple sans-serif typeface. All text sharp and exact. Absolutely nothing else beyond the title and the table. This is a simple lookup figure, not an infographic.

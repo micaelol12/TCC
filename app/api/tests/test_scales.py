@@ -173,7 +173,7 @@ class ScaleTests(unittest.TestCase):
         self.assertEqual(tie['p_polo_A'], .5); self.assertEqual(tie['p_polo_B'], .5)
         center['probabilities'] = dict(zip(map(str, range(7)), [.05, .1, .15, .1, .2, .15, .25]))
         d = domain.normalizar_polaridade_ordinal(center, True, escala=scale)
-        self.assertEqual(d['nivel'], -99)  # MAP, never the expectation or a confidence-based interpolation.
+        self.assertEqual(d['nivel'], -99)  # MAP, nunca o valor esperado nem uma interpolação baseada na confiança.
         self.assertAlmostEqual(d['p_polo_A'], .6); self.assertAlmostEqual(d['p_polo_B'], .3)
 
     def test_llm_rejects_other_scale_and_noninteger_levels(self):

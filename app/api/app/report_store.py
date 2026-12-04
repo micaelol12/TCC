@@ -1,4 +1,4 @@
-"""SQLite storage with atomic, content-aware idempotency."""
+"""Armazenamento SQLite com idempotência atômica baseada no conteúdo."""
 from contextlib import closing
 from datetime import datetime, timezone
 import hashlib

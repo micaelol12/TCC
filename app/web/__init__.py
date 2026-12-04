@@ -1,1 +1,1 @@
-"""Include the compiled site beside the API in Python installations."""
+"""Inclui o site compilado junto à API nas instalações Python."""

@@ -55,7 +55,7 @@ activeCaps.experimental.scales = structuredClone(scaleFixtures)
 activeCaps.experimental.defaults.escala = structuredClone(scaleFixtures[1])
 activeCaps.experimental.defaults.chunk_strategy = 'sentencas'
 try {
-  // Both editions use actual built files; providers and report persistence are simulated.
+  // As duas edições usam arquivos compilados reais; os provedores e a persistência dos relatos são simulados.
   await context.route(/http:\/\/127\.0\.0\.1:517[34]\//, async route => {
     const url = new URL(route.request().url())
     if (url.pathname.startsWith('/api/')) return route.fallback()
@@ -152,7 +152,7 @@ try {
     }
     let page = await openPanel()
     assert.equal(await page.getByRole('button', { name: 'Salvar configuração', exact: true }).count(), 0)
-    // Preferences must persist even while provider keys are missing.
+    // As preferências devem persistir mesmo quando as chaves dos provedores estão ausentes.
     await page.locator('#lab-chunk_tokens').fill('400')
     await page.locator('#lab-chunk_strategy').selectOption('tokens')
     await page.locator('#lab-regra_decisao').selectOption('polo_primeiro')
@@ -163,7 +163,7 @@ try {
     assert.equal(await page.locator('#lab-chunk_strategy').inputValue(), 'tokens')
     assert.equal(await page.locator('#lab-regra_decisao').inputValue(), 'polo_primeiro')
     assert.equal(await page.locator('#lab-llm_model').inputValue(), 'sabiazinho-4')
-    // Incomplete and invalid edits must preserve the latest valid configuration.
+    // As edições incompletas e inválidas devem preservar a última configuração válida.
     for (const invalid of ['', '99']) {
       await page.locator('#lab-chunk_tokens').fill(invalid)
       await page.reload()
@@ -187,7 +187,7 @@ try {
     await page.close()
     page = await openPanel()
     await waitValue(page, '#lab-chunk_tokens', '600')
-    // Importing also replaces the persisted configuration immediately.
+    // A importação também substitui imediatamente a configuração persistida.
     const preset = { format: '8values-lab-preset', format_version: 2, environment: 'lab', config_version: '1', config: { ...activeCaps.experimental.defaults, chunk_tokens: 450 } }
     await page.locator('#lab-import').setInputFiles({ name: 'preset.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(preset)) })
     await waitValue(page, '#lab-chunk_tokens', '450')
@@ -455,7 +455,7 @@ try {
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({ browser: target, checks: ['sentence-default-web-and-extension', 'strategy-in-preset-and-request', 'strategy-autosave', 'strategy-restored-default', 'preset-import', 'effective-config', 'same-text-comparison', 'report-metadata', 'mobile-width'], analyses: requests.length, reports: reports.length, pageErrors: errors }, null, 2))
   } else {
-  // Keep both extensions installed and verify transfer reaches only the matching edition.
+  // Mantém as duas extensões instaladas e verifica se a transferência chega somente à edição correspondente.
   await website.evaluate(profile => localStorage.setItem('values-lab-profile-v1', JSON.stringify(profile)), profile)
   await website.goto('http://127.0.0.1:5174/resultado')
   await website.getByRole('button', { name: 'Usar resultado na extensão', exact: true }).click()

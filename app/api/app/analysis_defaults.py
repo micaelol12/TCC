@@ -1,4 +1,4 @@
-"""File-backed defaults. No political definitions are maintained in Python."""
+"""Valores padrão carregados de arquivo. As definições políticas não são mantidas em Python."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -36,7 +36,7 @@ def default_value(name):
 
 
 def five_level_scale(scale):
-    """Project the configured nine-level rubric; no alternative anchors are stored."""
+    """Projeta a rubrica configurada de nove níveis; nenhuma âncora alternativa é armazenada."""
     data = scale.model_dump(mode='json')
 
     if len(scale.niveis) != 9:
@@ -62,8 +62,8 @@ def configured_scales(scale):
     return [projected, scale] if projected.hash != scale.hash else [scale]
 
 
-# Compatibility names are values loaded or projected from the JSON, never copies
-# of political definitions. Requests use their own validated configuration.
+# Os nomes de compatibilidade são valores carregados ou projetados do JSON, nunca cópias
+# das definições políticas. As requisições usam sua própria configuração validada.
 CONTEXTO_POSICAO_POLITICA = default_value('contexto_posicao_politica')
 ESCALA_ATUAL = validar_escala(default_value('escala'))
 ESCALA_9_NIVEIS = ESCALA_ATUAL

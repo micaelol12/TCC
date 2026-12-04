@@ -19,7 +19,7 @@ type Props = {
 export default function AnalysisComposer(props: Props) {
   const { text, title, mode, caps, busy, seconds, error, capsError, onText, onTitle, onMode, onSend, onCancel, onRetry, onClose, source, children } = props
   const limit = caps?.max_chars ?? 60000
-  // Match Python's Unicode code-point count, including characters outside the BMP.
+  // Usa a mesma contagem de pontos de código Unicode do Python, incluindo caracteres fora do plano multilíngue básico (BMP).
   const length = Array.from(text).length
   const tooLong = length > limit
   const enabled = (caps?.modes[mode] ?? false) && !props.configBlocked

@@ -1,4 +1,4 @@
-"""Public algorithm configuration; provider secrets are never part of this contract."""
+"""Configuração pública do algoritmo; os segredos dos provedores nunca fazem parte deste contrato."""
 import hashlib
 import json
 from typing import Annotated, Literal

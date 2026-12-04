@@ -1,4 +1,4 @@
-"""Explicit, bounded integration check with real providers. Uses a synthetic text."""
+"""Verificação explícita de integração com provedores reais, com limites definidos e texto sintético."""
 import argparse
 from getpass import getpass
 import json
@@ -44,7 +44,7 @@ def main():
                 report['results'].append({'mode': mode, 'status': 'skipped-missing-credentials'})
                 continue
             start = monotonic()
-            # One chunk per mode; force medium review when the JEV confidence is below 1.
+            # Um trecho por modo; força a revisão no modo medium quando a confiança do JEV fica abaixo de 1.
             config = {'level_confidence_min': 1.0} if mode == 'medium' else {}
             if arguments.llm_model:
                 config['llm_model'] = arguments.llm_model

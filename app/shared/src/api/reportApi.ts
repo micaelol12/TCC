@@ -12,7 +12,7 @@ export type ReportClient = ReturnType<typeof createReportClient>
 
 /** Seleciona texto, análise e comentário para o relato, mantendo o identificador da tentativa. */
 export function buildReport(entry: AnalysisEntry<number | string>, client: ReportRequest['client'], comment: string, submissionId: string): ReportRequest {
-  // Explicit allowlist: source URL/domain, title, profile and history never enter this payload.
+  // Lista explícita de campos permitidos: URL e domínio de origem, título, perfil e histórico nunca entram nos dados enviados.
   return { submission_id: submissionId, text: entry.text, analysis: entry.analysis, comment, client, storage_consent: true, notice_version: REPORT_NOTICE_VERSION }
 }
 

@@ -53,7 +53,7 @@ try {
       await result.getByRole('heading', { name: entry.title, exact: true }).waitFor()
     }
     const initialRequests = requests
-    // Restore from session storage before switching between saved results.
+    // Restaura os dados do armazenamento da sessão antes de alternar entre os resultados salvos.
     await page.reload()
     await result.waitFor()
     if (name === 'extensão') await page.locator('.sessionHistory > summary').click()

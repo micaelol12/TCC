@@ -1,4 +1,4 @@
-"""Configurable policy reaches providers, snapshots and history without remote calls."""
+"""As regras configuráveis se propagam aos provedores, às cópias dos dados e ao histórico sem chamadas remotas."""
 import asyncio
 import hashlib
 import json

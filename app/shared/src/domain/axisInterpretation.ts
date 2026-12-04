@@ -1,6 +1,6 @@
 import { AXES, type Axis } from './axes'
 
-// Labels and score boundaries from rotulo_8values in Pipeline_JEV_2_Polos_LLM.ipynb.
+// Rótulos e limites de pontuação de rotulo_8values em Pipeline_JEV_2_Polos_LLM.ipynb.
 const labels: Record<Axis, readonly string[]> = {
   economic: ['Comunista', 'Socialista', 'Social', 'Centrista', 'Mercado', 'Capitalista', 'Laissez-Faire'],
   diplomatic: ['Cosmopolita', 'Internacionalista', 'Pacífico', 'Equilibrado', 'Patriota', 'Nacionalista', 'Chauvinista'],

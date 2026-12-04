@@ -20,7 +20,7 @@ export function sendProfileToExtension(profile: Profile): Promise<void> {
       reject(new Error('A extensão não respondeu. Instale ou recarregue a extensão, abra o site pelo link na aba Comparação e tente novamente.'))
     }, 5000)
     window.addEventListener('message', receive)
-    // Keep the persistence flag for compatibility with older installed extensions.
+    // Mantém o indicador de persistência para compatibilidade com versões antigas das extensões instaladas.
     window.postMessage({ type: '8values:save-profile', requestId, profile, permanent: true, ...(isLabBuild ? { variant: 'lab' } : {}) }, origin)
   })
 }

@@ -13,7 +13,7 @@ export async function readPreferences(): Promise<Preferences> {
       chrome.storage.session.get(TEMP_PROFILE_KEY),
     ])
     const mode = saved[MODE_KEY]
-    // Preserve the active profile from versions that supported temporary use.
+    // Preserva o perfil ativo das versões que permitiam uso temporário.
     const temporary = validateProfile(session[TEMP_PROFILE_KEY])
     if (temporary) await chrome.storage.local.set({ [LOCAL_PROFILE_KEY]: temporary })
     if (TEMP_PROFILE_KEY in session) await chrome.storage.session.remove(TEMP_PROFILE_KEY)

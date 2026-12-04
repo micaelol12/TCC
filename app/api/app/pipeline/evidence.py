@@ -1,7 +1,7 @@
-"""Optional observational evidence checks, shared with the step-by-step notebook.
+"""Verificações observacionais opcionais de evidências, compartilhadas com o notebook passo a passo.
 
-Never changes relevance, levels, routing or aggregation. Provider errors are recorded
-without copying exception messages. At most two batched JEV calls per chunk.
+Nunca altera relevância, níveis, roteamento ou agregação. Os erros dos provedores são registrados
+sem copiar mensagens de exceção. No máximo duas chamadas JEV em lote por trecho.
 """
 import asyncio
 import math

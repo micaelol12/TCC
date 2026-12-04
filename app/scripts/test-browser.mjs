@@ -100,7 +100,7 @@ try {
   const before = requests.length
   await new Promise(resolveDelay => setTimeout(resolveDelay, 100))
   assert.equal(requests.length, before, 'Não deve haver reenvio automático')
-  // Native browser storage, separate windows, same installed extension.
+  // Armazenamento nativo do navegador, janelas separadas e a mesma extensão instalada.
   const secondOpened = context.waitForEvent('page')
   await page.evaluate(url => chrome.windows.create({ url }), url)
   const second = await secondOpened

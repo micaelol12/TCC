@@ -1,4 +1,4 @@
-"""Reports preserve a client-submitted snapshot, not a verified server result."""
+"""Os relatos preservam uma cópia dos dados enviada pelo cliente, sem verificação do resultado pelo servidor."""
 import math
 from typing import Literal
 from uuid import UUID

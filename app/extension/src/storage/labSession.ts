@@ -1,12 +1,12 @@
 import type { LabSessionStorage } from '@8values/shared/api'
 
-// Keep only the opaque API session identifier, shared by all extension panels.
+// Mantém apenas o identificador opaco da sessão da API, compartilhado por todos os painéis da extensão.
 export const labSessionStorage: LabSessionStorage = {
   /** Lê o token compartilhado e migra o identificador de um painel de versão anterior. */
   async getItem(key) {
     const saved = (await chrome.storage.local.get(key))[key]
     if (typeof saved === 'string') return saved
-    // Preserve a session from a panel that was already open before this update.
+    // Preserva a sessão de um painel que já estava aberto antes desta atualização.
     const previous = sessionStorage.getItem(key)
     if (previous) {
       await chrome.storage.local.set({ [key]: previous })

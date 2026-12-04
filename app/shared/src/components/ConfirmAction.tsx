@@ -8,7 +8,7 @@ type Props = {
   onConfirm: () => void | Promise<void>; disabled?: boolean; className?: string
 }
 
-/** Keep destructive actions behind an explicit, keyboard-accessible choice. */
+/** Exige uma escolha explícita e acessível pelo teclado antes de executar ações destrutivas. */
 export default function ConfirmAction({ label, title, description, confirmLabel, onConfirm, disabled, className = 'danger' }: Props) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)

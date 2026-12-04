@@ -41,7 +41,7 @@ def arms_for(config, thresholds):
 
 
 def split_questions(questions, seed):
-    """Split by question, stratified by its largest absolute reference effect."""
+    """Divide por pergunta, com estratificação pelo maior efeito de referência em valor absoluto."""
     groups = defaultdict(list)
     for q in questions:
         primary = max(q["effect"], key=lambda axis: abs(q["effect"][axis]))
@@ -120,7 +120,7 @@ def summarize(rows):
 
 
 def paired_intervals(rows, seed, samples=2000):
-    """Bootstrap paired questions; axes/repetitions of a question stay together."""
+    """Reamostra perguntas pareadas por bootstrap; os eixos e as repetições de cada pergunta permanecem juntos."""
     grouped = defaultdict(dict)
     for r in rows:
         labeled = [a for a in r["axes"] if a["target"] is not None]

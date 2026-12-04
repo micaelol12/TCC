@@ -139,7 +139,7 @@ try {
           await selectExtensionHistory(page, repeat % 2)
         }
       }
-      // With only one saved analysis, offer a new analysis instead of self-comparison.
+      // Com apenas uma análise salva, oferece uma nova análise em vez de comparar o resultado consigo mesmo.
       if (!isExtension) {
         const single = await context.newPage()
         single.on('pageerror', error => errors.push(error.message))

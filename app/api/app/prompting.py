@@ -1,4 +1,4 @@
-"""Provider output instructions; political definitions come from the JSON."""
+"""Instruções de saída dos provedores; as definições políticas vêm do JSON."""
 from .analysis_defaults import CONTEXTO_POSICAO_POLITICA
 
 

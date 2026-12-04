@@ -1,4 +1,4 @@
-"""File changes reach both editions, providers, evidence and provenance."""
+"""As alterações no arquivo se propagam às duas edições, aos provedores, às evidências e à proveniência."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory

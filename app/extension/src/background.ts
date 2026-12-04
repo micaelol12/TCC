@@ -5,7 +5,7 @@ import { isLabBuild } from '@8values/shared/domain/experimentConfig'
 declare const __WEB_BASE_URL__: string
 registerProfileTransfer(__WEB_BASE_URL__)
 
-// Register synchronously on each worker start; only installation creates the menu.
+// Registra de forma síncrona a cada início do worker; somente a instalação cria o menu.
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: MENU_ID, title: isLabBuild ? 'Analisar com 8values Lab' : 'Analisar com 8values', contexts: ['selection'], documentUrlPatterns: ['http://*/*', 'https://*/*'] })
@@ -16,7 +16,7 @@ chrome.runtime.onInstalled.addListener(() => {
 let writes: Promise<void> = Promise.resolve()
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId !== MENU_ID || !tab?.id || tab.windowId === undefined) return
-  // Preserve the user gesture: do not await storage before opening.
+  // Preserva o gesto do usuário: não aguarda o armazenamento antes de abrir.
   void chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => { /* the toolbar action can reopen the panel */ })
   const capture = makeCapture(info.selectionText ?? '', tab.windowId, tab.id, info.frameUrl ?? info.pageUrl)
   writes = writes.catch(() => undefined).then(async () => {

@@ -1,4 +1,4 @@
-"""Provider output validation. No provider response is trusted as UI evidence."""
+"""Validação da saída dos provedores. Nenhuma resposta é aceita como evidência na interface sem validação."""
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, model_validator, create_model, field_validator

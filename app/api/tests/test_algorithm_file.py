@@ -37,7 +37,7 @@ class AlgorithmFileTests(unittest.TestCase):
         data = json.loads(DEFAULT_CONFIG_PATH.read_text(encoding='utf-8'))
         self.assertEqual(set(data), set(ExperimentConfig.model_fields))
         self.assertEqual(Settings().algorithm_defaults(), load_algorithm_file('analysis-config.json'))
-        # Both editions read the same authoritative algorithm file.
+        # As duas edições leem o mesmo arquivo de referência do algoritmo.
         self.assertEqual(Settings(app_env='lab').algorithm_defaults(), load_algorithm_file('analysis-config.json'))
 
     def test_all_file_parameters_and_environment_precedence(self):
@@ -57,7 +57,7 @@ class AlgorithmFileTests(unittest.TestCase):
             self.assertFalse(overridden.semantic_evidence_check)
             self.assertEqual(overridden.escala, settings.escala)
         self.write(chunk_tokens=700)
-        self.assertEqual(settings.chunk_tokens, 350)  # fixed until a new startup
+        self.assertEqual(settings.chunk_tokens, 350)  # fixo até uma nova inicialização
         self.assertEqual(Settings(algorithm_config_path=str(self.path)).chunk_tokens, 700)
 
     def test_invalid_files_fail_closed_without_exposing_contents(self):

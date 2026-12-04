@@ -1,4 +1,4 @@
-"""Provider clients are created only for the selected mode."""
+"""Os clientes dos provedores são criados apenas para o modo selecionado."""
 from .rubrics import AXIS_SPECS, criar_questoes_eixo, criar_rubrica_polaridade_ordinal
 from ..analysis_defaults import CONTEXTO_POSICAO_POLITICA
 

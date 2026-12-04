@@ -1,4 +1,4 @@
-"""Offline cl100k_base encoding; the vocabulary is packaged with this API."""
+"""Codificação cl100k_base sem acesso à rede; o vocabulário é distribuído com esta API."""
 from functools import lru_cache
 from pathlib import Path
 

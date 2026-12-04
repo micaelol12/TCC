@@ -40,7 +40,7 @@ class NotebookExperimentTests(unittest.IsolatedAsyncioTestCase):
             load_definitions(''.join(self.nb['cells'][424]['source']), ns, 'experimento-texto')
             load_definitions(''.join(self.nb['cells'][425]['source']), ns, 'experimento-benchmark')
             load_definitions(''.join(self.nb['cells'][428]['source']).split('\n\n_j9t_config =')[0], ns, 'experimento-json')
-        # The common benchmark is loaded without its historical demonstration or providers.
+        # O benchmark comum é carregado sem sua demonstração histórica nem os provedores.
         common = next(c for c in self.nb['cells'] if c['cell_type'] == 'code' and 'def executar_benchmark_8values(' in ''.join(c['source']))
         load_definitions(''.join(common['source']), ns, 'benchmark-comum')
         return ns
