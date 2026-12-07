@@ -3,6 +3,7 @@ import type { Profile } from '../../storage/localProfile'
 import { sendProfileToExtension } from './sendProfileToExtension'
 import HelperText from '@8values/shared/components/HelperText'
 import Button from '@8values/shared/components/Button'
+import styles from '@8values/shared/styles/Cards.module.css'
 
 /** Exibe o envio do perfil à extensão e acompanha sua confirmação ou falha. */
 export default function ExtensionTransfer({ profile }: { profile: Profile }) {
@@ -20,7 +21,7 @@ export default function ExtensionTransfer({ profile }: { profile: Profile }) {
     finally { setBusy(false) }
   }
 
-  return <section className="flow" aria-label="Enviar resultado para a extensão">
+  return <section className={`${styles.card} flow`} aria-label="Enviar resultado para a extensão">
     <h2>Compare na extensão</h2>
     <HelperText>Envie seus quatro resultados diretamente para a extensão instalada neste navegador.</HelperText>
     <Button disabled={busy} onClick={() => void send()}>{busy ? 'Enviando resultado…' : 'Usar resultado na extensão'}</Button>

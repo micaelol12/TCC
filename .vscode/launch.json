@@ -2,6 +2,22 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Depurar Front",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}/app/web",
+      "sourceMaps": true
+    },
+    {
+      "name": "Depurar Front Lab",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5174",
+      "webRoot": "${workspaceFolder}/app/web",
+      "sourceMaps": true
+    },
+    {
       "name": "Depurar API",
       "type": "debugpy",
       "request": "launch",
@@ -20,6 +36,13 @@
         "EXPERIMENTAL_CONFIG_ENABLED": "false",
         "ANALYSIS_TIMEOUT_SECONDS": "3600"
       }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Depurar Front + API",
+      "configurations": ["Depurar API", "Depurar Front"],
+      "stopAll": true
     }
   ]
 }

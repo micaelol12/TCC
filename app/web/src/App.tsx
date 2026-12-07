@@ -33,10 +33,12 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (initialRoute.current) { initialRoute.current = false; return }
-    window.scrollTo(0, 0)
+    if (initialRoute.current) { initialRoute.current = false; if (!location.hash) return }
+    const anchor = location.hash && document.getElementById(location.hash.slice(1))
+    if (anchor) anchor.scrollIntoView()
+    else window.scrollTo(0, 0)
     contentRef.current?.focus({ preventScroll: true })
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
   /** Apaga rascunho, histórico e perfil antes de limpar o estado e voltar ao início. */
   function clearSiteData() {
@@ -51,7 +53,7 @@ export default function App() {
     <div id="main-content" ref={contentRef} tabIndex={-1} role="region" aria-label="Conteúdo principal"><Routes>
       <Route path="/" element={<HomePage hasProfile={profile !== null} />} />
       <Route path="/teste" element={<QuizPage onComplete={(next, saved) => { setProfile(next); setStored(saved) }} />} />
-      <Route path="/resultado" element={<ResultPage profile={profile} stored={stored} onDelete={clearSiteData} />} />
+      <Route path="/resultado" element={<ResultPage profile={profile} stored={stored} onDelete={clearSiteData} onImport={next => { setProfile(next); setStored(true) }} />} />
       <Route path="/analise" element={<AnalysisPage profile={profile} />} />
       <Route path="*" element={<main className="narrow flow"><h1>Página não encontrada</h1><Link to="/">Voltar ao início</Link></main>} />
     </Routes></div>
