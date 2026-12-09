@@ -9,6 +9,7 @@
     "terminal.integrated.cwd": "${workspaceFolder}",
     "python.defaultInterpreterPath": "${workspaceFolder}/api/.venv/Scripts/python.exe",
     "python.analysis.extraPaths": ["${workspaceFolder}/api"],
+     "bookmarks.saveBookmarksInProject": true,
     "files.exclude": {
       "**/__pycache__": true,
       "**/node_modules": true,
