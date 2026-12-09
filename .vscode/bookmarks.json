@@ -1,0 +1,194 @@
+{
+	"files": [
+		{
+			"path": "app/web/src/App.tsx",
+			"bookmarks": [
+				{
+					"line": 13,
+					"column": 0,
+					"label": ""
+				}
+			]
+		},
+		{
+			"path": "app/extension/src/sidepanel/ExtensionApp.tsx",
+			"bookmarks": [
+				{
+					"line": 24,
+					"column": 0,
+					"label": ""
+				}
+			]
+		},
+		{
+			"path": "app/api/app/routes/analyze.py",
+			"bookmarks": [
+				{
+					"line": 39,
+					"column": 0,
+					"label": "Rota de análise"
+				},
+				{
+					"line": 89,
+					"column": 0,
+					"label": "Segmenta o texto"
+				},
+				{
+					"line": 168,
+					"column": 0,
+					"label": "Monta resposta completa"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/strategies.py",
+			"bookmarks": [
+				{
+					"line": 200,
+					"column": 0,
+					"label": "Reavalia com LLM"
+				},
+				{
+					"line": 218,
+					"column": 0,
+					"label": "Classificar JEV"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/domain.py",
+			"bookmarks": [
+				{
+					"line": 190,
+					"column": 0,
+					"label": "Aplica a regra do polo primeiro"
+				},
+				{
+					"line": 252,
+					"column": 0,
+					"label": "Decisao de Reavaliar"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/sentences.py",
+			"bookmarks": [
+				{
+					"line": 93,
+					"column": 0,
+					"label": "Uso do Punkt"
+				},
+				{
+					"line": 286,
+					"column": 0,
+					"label": "agrupa as sentenças formando os chunks"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/clients.py",
+			"bookmarks": [
+				{
+					"line": 12,
+					"column": 0,
+					"label": "Monta as perguntas de relevancia e polaridade"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/validation.py",
+			"bookmarks": [
+				{
+					"line": 88,
+					"column": 0,
+					"label": "Valida  resposta LLM"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/evidence.py",
+			"bookmarks": [
+				{
+					"line": 258,
+					"column": 0,
+					"label": "Avalia citações com o JEV"
+				},
+				{
+					"line": 283,
+					"column": 0,
+					"label": "Verfica evidência JEV"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/aggregation.py",
+			"bookmarks": [
+				{
+					"line": 58,
+					"column": 0,
+					"label": "Calcula resultado eixo"
+				}
+			]
+		},
+		{
+			"path": "app/shared/src/domain/axisInterpretation.ts",
+			"bookmarks": [
+				{
+					"line": 11,
+					"column": 0,
+					"label": "calcula rotulo por eixo"
+				}
+			]
+		},
+		{
+			"path": "app/shared/src/domain/closestIdeology.ts",
+			"bookmarks": [
+				{
+					"line": 9,
+					"column": 0,
+					"label": "Calcula perfil politico mais próximo"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/rubrics.py",
+			"bookmarks": [
+				{
+					"line": 12,
+					"column": 0,
+					"label": "Cria pergunta de relevancia"
+				}
+			]
+		},
+		{
+			"path": "app/web/src/features/analysis/AnalysisPage.tsx",
+			"bookmarks": [
+				{
+					"line": 69,
+					"column": 0,
+					"label": "Front envia rota de analise"
+				}
+			]
+		},
+		{
+			"path": "app/shared/src/components/ComparisonPanel.tsx",
+			"bookmarks": [
+				{
+					"line": 10,
+					"column": 0,
+					"label": "Comparação perfil usuário"
+				}
+			]
+		},
+		{
+			"path": "app/api/app/pipeline/quotes.py",
+			"bookmarks": [
+				{
+					"line": 25,
+					"column": 0,
+					"label": "Confere evidencia LLM"
+				}
+			]
+		}
+	]
+}
