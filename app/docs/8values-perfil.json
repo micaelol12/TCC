@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "question_hash": "0a908fc283dbf7daa5b24712f4614644661cd2430c488a6ed902c00616a21fe8",
+  "completed_at": "2026-10-13T22:25:14.620Z",
+  "scores": {
+    "economic": 37.82051282051282,
+    "diplomatic": 48.888888888888886,
+    "state": 60.546875,
+    "society": 47.08904109589041
+  }
+}
