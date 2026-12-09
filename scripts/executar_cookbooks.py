@@ -1,6 +1,6 @@
 """Executa APENAS as células novas; nunca roda o restante do TCC.ipynb.
 
-Uso: .venv/Scripts/python.exe analise_jev_llm/executar_cookbooks.py [--live]
+Uso: .venv/Scripts/python.exe scripts/executar_cookbooks.py [--live]
 Salva outputs reais no notebook. --live habilita até 180 chamadas conforme config.
 """
 import contextlib

@@ -15,7 +15,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from analise_jev_llm.fluxograma_playground import (
+from scripts.fluxograma_playground import (
     EIXOS, criar_dados_fluxograma, exibir_fluxograma, renderizar_fluxograma,
 )
 

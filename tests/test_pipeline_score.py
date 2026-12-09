@@ -30,7 +30,7 @@ if SDK_SIMULADO:
     sdk.Choice = sdk.Noul = sdk.Score = PerguntaSimulada
     sys.modules["typesafe_sdk"] = sdk
 
-from analise_jev_llm.pipeline_score import (
+from scripts.pipeline_score import (
     CascataJevLLMScore, RespostaLLMScore,
     executar_benchmark_jev_llm_score, processar_documento_com_jev_score,
 )

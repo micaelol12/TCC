@@ -14,8 +14,8 @@ from unittest.mock import patch
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pydantic import BaseModel
 
-from analise_jev_llm.test_passo_a_passo_metricas import NS, decisao, registro
-from analise_jev_llm.fluxograma_playground import criar_dados_fluxograma, renderizar_fluxograma
+from tests.test_passo_a_passo_metricas import NS, decisao, registro
+from scripts.fluxograma_playground import criar_dados_fluxograma, renderizar_fluxograma
 
 
 ROOT = Path(__file__).resolve().parents[1]

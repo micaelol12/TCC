@@ -1,6 +1,6 @@
 """Offline notebook integration check; never executes the real API cells.
 
-Run from the repository root: .venv/Scripts/python.exe analise_jev_llm/test_evidencias_pipeline.py
+Run from the repository root: .venv/Scripts/python.exe -m tests.test_evidencias_pipeline
 Pass --save-demo to save only the new simulated demonstration output.
 """
 import ast

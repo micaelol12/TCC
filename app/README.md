@@ -33,7 +33,7 @@ Para experimentar parâmetros do algoritmo, modelos e chaves da API na edição 
 
 O Lab possui uma aba **API keys** para chaves Maritaca e Gemini por sessão e registra automaticamente todas as execuções de análise em `lab_executions`, no banco Lab, incluindo texto e resultado. Os parágrafos abaixo sobre armazenamento somente por report descrevem a edição comum. [Chaves, modelos e registros do Lab](LAB.md).
 
-Aplicativo React + TypeScript e API FastAPI para o questionário 8values e análise de textos políticos em quatro eixos. Implementação do MVP descrito em [`../PLANO_APP_8VALUES.md`](../PLANO_APP_8VALUES.md).
+Aplicativo React + TypeScript e API FastAPI para o questionário 8values e análise de textos políticos em quatro eixos.
 
 Desde o pipeline `jev-escalas-ordinal-11`, o prompt classifica as posições políticas expressas no trecho selecionado, independentemente de quem as enuncia, incluindo definições impessoais e declarações atribuídas a terceiros. Não é necessário que o autor ou narrador concorde com a fala citada. Uma definição que apresenta soberania e autodeterminação como princípios do nacionalismo deve apontar para Nação; um relato de que um candidato defende a prioridade nacional e a saída de instituições supranacionais também deve apontar para Nação. O formato descritivo ou a atribuição a terceiros, sozinhos, não justificam `sem_posicao`. Negações e críticas são interpretadas pelo sentido, sem transformar rejeição em defesa; posições opostas são avaliadas conforme sua predominância. A premissa vale para JEV e LLM, não define intensidade nem cria evidência nos demais eixos. A mudança requer nova validação com provedores reais; testes locais verificam a integração e a paridade, sem comprovar a classificação semântica.
 
