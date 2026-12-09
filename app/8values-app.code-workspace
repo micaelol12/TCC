@@ -1,0 +1,140 @@
+{
+  "folders": [
+    {
+      "name": "8values App",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "python.defaultInterpreterPath": "${workspaceFolder}/api/.venv/Scripts/python.exe",
+    "python.analysis.extraPaths": ["${workspaceFolder}/api"],
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/node_modules": true,
+      "api/.runtime": true,
+      "build": true,
+      "*.egg-info": true,
+      "test-results": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "ms-python.debugpy"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "App: site",
+        "type": "npm",
+        "script": "dev",
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": { "panel": "dedicated" }
+      },
+      {
+        "label": "App: API",
+        "type": "npm",
+        "script": "api",
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": { "panel": "dedicated" }
+      },
+      {
+        "label": "App: iniciar site e API",
+        "dependsOn": ["App: site", "App: API"],
+        "dependsOrder": "parallel",
+        "problemMatcher": []
+      },
+      {
+        "label": "Lab: site",
+        "type": "npm",
+        "script": "dev:lab",
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": { "panel": "dedicated" }
+      },
+      {
+        "label": "Lab: API",
+        "type": "npm",
+        "script": "api:lab",
+        "isBackground": true,
+        "problemMatcher": [],
+        "presentation": { "panel": "dedicated" }
+      },
+      {
+        "label": "Lab: iniciar site e API",
+        "dependsOn": ["Lab: site", "Lab: API"],
+        "dependsOrder": "parallel",
+        "problemMatcher": []
+      },
+      {
+        "label": "App: testes frontend",
+        "type": "npm",
+        "script": "test",
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "App: build",
+        "type": "npm",
+        "script": "build",
+        "group": "build",
+        "problemMatcher": []
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Depurar Front",
+        "type": "pwa-chrome",
+        "request": "launch",
+        "url": "http://127.0.0.1:5173",
+        "webRoot": "${workspaceFolder}/web",
+        "sourceMaps": true
+      },
+      {
+        "name": "Depurar Front Lab",
+        "type": "pwa-chrome",
+        "request": "launch",
+        "url": "http://127.0.0.1:5174",
+        "webRoot": "${workspaceFolder}/web",
+        "sourceMaps": true
+      },
+      {
+        "name": "Depurar API",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+        "cwd": "${workspaceFolder}/api",
+        "console": "integratedTerminal",
+        "justMyCode": true,
+        "env": {
+          "APP_ENV": "development",
+          "EXPERIMENTAL_CONFIG_ENABLED": "false"
+        }
+      },
+      {
+        "name": "Depurar API Lab",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8001"],
+        "cwd": "${workspaceFolder}/api",
+        "console": "integratedTerminal",
+        "justMyCode": true,
+        "env": {
+          "APP_ENV": "lab",
+          "EXPERIMENTAL_CONFIG_ENABLED": "true"
+        }
+      }
+    ]
+  }
+}

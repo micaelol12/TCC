@@ -1,5 +1,13 @@
 # 8values + textos
 
+## Workspace do VS Code
+
+Abra [8values-app.code-workspace](8values-app.code-workspace) em **Arquivo → Abrir Workspace do Arquivo** para trabalhar somente com a pasta `app` no explorador. O terminal inicia nessa pasta e o Python padrão é `api/.venv/Scripts/python.exe`. O repositório Git continua sendo o mesmo do TCC; alguns testes de paridade ainda precisam dos notebooks e de `tcc_lib` na pasta superior.
+
+Em **Terminal → Executar Tarefa**, selecione **App: iniciar site e API** (site na porta 5173, API na 8000) ou **Lab: iniciar site e API** (5174 e 8001). Também há tarefas de testes do frontend e build. As tarefas usam os comandos npm documentados abaixo e exigem as dependências já instaladas.
+
+As configurações de depuração incluem o frontend comum/Lab e a API comum/Lab. Para depurar o frontend, inicie primeiro a tarefa do site correspondente. Para depurar a API, use a configuração de depuração no lugar da tarefa da API, evitando duas instâncias na mesma porta.
+
 ## Atualização automática no FastAPI Cloud
 
 O workflow [Publicar site e API](../.github/workflows/deploy-fastapi-cloud.yml) compila somente o site comum e publica o pacote `app` no FastAPI Cloud a cada push na branch `main`. Também pode ser iniciado em **Actions > Publicar site e API > Run workflow** no GitHub. Antes de publicar, gera o pacote Python e testa a página inicial, a navegação, os arquivos JavaScript/CSS e a API em uma instalação isolada.
