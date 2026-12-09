@@ -1,4 +1,4 @@
-"""Public algorithm configuration; provider secrets are never part of this contract."""
+"""Configuração pública do algoritmo; os segredos dos provedores nunca fazem parte deste contrato."""
 import hashlib
 import json
 from typing import Annotated, Literal
@@ -62,16 +62,22 @@ class ExperimentConfig(BaseModel):
 
     @model_validator(mode='after')
     def complete_axes(self):
+        """Exige os quatro eixos e protege suas definições contra alterações no dicionário."""
+
         if set(self.axis_specs) != set(EIXOS_ESCALA):
             raise ValueError('As definições devem cobrir exatamente os quatro eixos.')
+
         object.__setattr__(self, 'axis_specs', MappingProxyType(dict(self.axis_specs)))
+
         return self
 
     @field_serializer('axis_specs')
     def serialize_axes(self, value):
+        """Converte as definições imutáveis dos eixos em objetos compatíveis com JSON."""
         return {axis: spec.model_dump(mode='json') for axis, spec in value.items()}
 
     def jev_config(self):
+        """Traduz a configuração pública para os nomes esperados pelas regras do JEV."""
         return {"escala": self.escala.model_dump(mode="json"), "tipo_relevancia": "choice", "primitiva_polaridade": self.primitiva_polaridade,
                 "regra_decisao": self.regra_decisao,
                 "margem_relevancia_minima": self.relevance_margin_min,
@@ -110,30 +116,41 @@ class ExperimentOverrides(BaseModel):
 
 
 def config_hash(config: ExperimentConfig, pipeline_version: str = PIPELINE_VERSION) -> str:
+    """Identifica a configuração e a versão do pipeline, preservando o formato histórico."""
     # O hash identifica parâmetros e versão, não comprova a autenticidade de
     # uma classificação. As remoções preservam os hashes de resultados antigos.
     effective = config.model_dump()
 
     if pipeline_version != PIPELINE_VERSION:
         effective.pop('axis_specs', None)
+
     if pipeline_version not in ('jev-escalas-ordinal-12', PIPELINE_VERSION):
         if config.contexto_posicao_politica != CONTEXTO_POSICAO_POLITICA:
             raise ValueError("Versão histórica da API não suporta contexto configurável.")
+
         effective.pop("contexto_posicao_politica", None)
+
     if pipeline_version not in ("jev-escalas-ordinal-7", "jev-escalas-ordinal-8", "jev-escalas-ordinal-9", "jev-escalas-ordinal-10", "jev-escalas-ordinal-11", 'jev-escalas-ordinal-12', PIPELINE_VERSION):
         if config.chunk_strategy != "tokens":
             raise ValueError("Versão histórica da API não suporta segmentação por sentenças.")
+
         effective.pop("chunk_strategy", None)
+
     if pipeline_version not in ("jev-escalas-ordinal-6", "jev-escalas-ordinal-7", "jev-escalas-ordinal-8", "jev-escalas-ordinal-9", "jev-escalas-ordinal-10", "jev-escalas-ordinal-11", 'jev-escalas-ordinal-12', PIPELINE_VERSION):
         if config.regra_decisao != "nivel":
             raise ValueError("Versão histórica da API não suporta polo_primeiro.")
+
         effective.pop("regra_decisao", None)
+
     if pipeline_version not in ("jev-escalas-ordinal-5", "jev-escalas-ordinal-6", "jev-escalas-ordinal-7", "jev-escalas-ordinal-8", "jev-escalas-ordinal-9", "jev-escalas-ordinal-10", "jev-escalas-ordinal-11", 'jev-escalas-ordinal-12', PIPELINE_VERSION):
         if config.primitiva_polaridade != "score":
             raise ValueError("Versão histórica da API não suporta polaridade Choice.")
+
         effective.pop("primitiva_polaridade", None)
+
     if pipeline_version not in ("jev-escalas-ordinal-4", "jev-escalas-ordinal-5", "jev-escalas-ordinal-6", "jev-escalas-ordinal-7", "jev-escalas-ordinal-8", "jev-escalas-ordinal-9", "jev-escalas-ordinal-10", "jev-escalas-ordinal-11", 'jev-escalas-ordinal-12', PIPELINE_VERSION):
         effective.pop("escala", None)
+
     # Preserva análises anteriores aos campos opcionais de evidências.
     if pipeline_version == "jev-2-polos-mvp-1":
         for name in ("semantic_evidence_check", "jev_evidence_search", "evidence_existence_min"):
@@ -148,6 +165,7 @@ def config_hash(config: ExperimentConfig, pipeline_version: str = PIPELINE_VERSI
 
 
 def config_ranges(max_tokens: int, max_chunks: int) -> dict:
+    """Calcula os intervalos de edição do Lab conforme os limites do servidor."""
     return {"chunk_tokens": {"min": 100, "max": min(2000, max_tokens), "step": 1},
             **{name: {"min": 0, "max": 1, "step": 0.01} for name in
                ("relevance_margin_min", "level_confidence_min", "direction_margin_min")},
@@ -157,6 +175,7 @@ def config_ranges(max_tokens: int, max_chunks: int) -> dict:
 
 
 def resolve_config(settings, overrides: ExperimentOverrides | None) -> ExperimentConfig:
+    """Aplica as substituições enviadas e valida limites de infraestrutura e modelos permitidos."""
     from .lab_credentials import model_catalog
 
     # Une os padrões do servidor aos campos explicitamente enviados no Lab.
@@ -166,6 +185,8 @@ def resolve_config(settings, overrides: ExperimentOverrides | None) -> Experimen
 
     if config.chunk_tokens > settings.max_tokens or config.min_valid_chunks > settings.max_chunks:
         raise ValueError("Parâmetros incompatíveis com os limites da API.")
+
     if config.jev_model not in settings.allowed_jev_models or config.llm_model not in model_catalog(settings):
         raise ValueError("Modelo não permitido nesta API.")
+
     return config

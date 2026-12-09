@@ -1,4 +1,4 @@
-"""SQLite storage with atomic, content-aware idempotency."""
+"""Armazenamento SQLite com idempotência atômica baseada no conteúdo."""
 from contextlib import closing
 from datetime import datetime, timezone
 import hashlib
@@ -14,6 +14,7 @@ class SubmissionConflict(Exception):
 
 
 def save_report(database: str, payload: ReportRequest) -> tuple[ReportResponse, bool]:
+    """Persiste o relato em transação e reutiliza o recibo apenas em reenvios de conteúdo idêntico."""
     path = Path(database).expanduser().resolve()
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -60,6 +61,7 @@ def save_report(database: str, payload: ReportRequest) -> tuple[ReportResponse, 
 
         if row[2] != digest:
             raise SubmissionConflict()
+
         result = ReportResponse(report_id=row[0], received_at=row[1])
 
         created = cursor.rowcount == 1

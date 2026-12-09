@@ -1,8 +1,8 @@
-// Standalone content script: no imports, page data reads, or automatic transfer.
+// Script de conteúdo independente, sem importações, leitura de dados da página ou transferência automática.
 (() => {
   const origin = __WEB_ORIGIN__
   const variant = __BRIDGE_VARIANT__
-  // Match patterns ignore ports; enforce the configured origin here as well.
+  // Os padrões de correspondência ignoram as portas; exige também aqui a origem configurada.
   if (location.origin !== origin || window !== window.top) return
   window.addEventListener('message', async event => {
     const data = event.data

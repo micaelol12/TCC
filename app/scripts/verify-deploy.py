@@ -1,4 +1,4 @@
-"""Check the installed deployment artifact without importing the source checkout."""
+"""Verifica o artefato de implantação instalado sem importar o código-fonte do diretório de trabalho."""
 from pathlib import Path
 import subprocess
 import sys

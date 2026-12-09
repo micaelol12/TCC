@@ -33,7 +33,7 @@ Para experimentar parâmetros do algoritmo, modelos e chaves da API na edição 
 
 O Lab possui uma aba **API keys** para chaves Maritaca e Gemini por sessão e registra automaticamente todas as execuções de análise em `lab_executions`, no banco Lab, incluindo texto e resultado. Os parágrafos abaixo sobre armazenamento somente por report descrevem a edição comum. [Chaves, modelos e registros do Lab](LAB.md).
 
-Aplicativo React + TypeScript e API FastAPI para o questionário 8values e análise de textos políticos em quatro eixos. Implementação do MVP descrito em [`../PLANO_APP_8VALUES.md`](../PLANO_APP_8VALUES.md).
+Aplicativo React + TypeScript e API FastAPI para o questionário 8values e análise de textos políticos em quatro eixos.
 
 Desde o pipeline `jev-escalas-ordinal-11`, o prompt classifica as posições políticas expressas no trecho selecionado, independentemente de quem as enuncia, incluindo definições impessoais e declarações atribuídas a terceiros. Não é necessário que o autor ou narrador concorde com a fala citada. Uma definição que apresenta soberania e autodeterminação como princípios do nacionalismo deve apontar para Nação; um relato de que um candidato defende a prioridade nacional e a saída de instituições supranacionais também deve apontar para Nação. O formato descritivo ou a atribuição a terceiros, sozinhos, não justificam `sem_posicao`. Negações e críticas são interpretadas pelo sentido, sem transformar rejeição em defesa; posições opostas são avaliadas conforme sua predominância. A premissa vale para JEV e LLM, não define intensidade nem cria evidência nos demais eixos. A mudança requer nova validação com provedores reais; testes locais verificam a integração e a paridade, sem comprovar a classificação semântica.
 
@@ -92,7 +92,7 @@ Os campos `jev_model` e `llm_model` do arquivo de parâmetros (ou as substituiç
 
 ## Limites e dados
 
-Por padrão, um envio admite 60.000 caracteres, 12.000 tokens e 20 trechos de cerca de 600 tokens, com prazo total de 120 segundos. Há até dois trechos em paralelo por análise, três análises simultâneas, 30 requisições por hora no processo e orçamento de 1.000 chamadas lógicas de provedores por dia. Configure `MAX_CHARS`, `MAX_TOKENS`, `MAX_CHUNKS`, `ANALYSIS_TIMEOUT_SECONDS`, `CONCURRENT_CHUNKS`, `CONCURRENT_REQUESTS`, `HOURLY_REQUESTS` e `DAILY_PROVIDER_CALLS`. Contadores em memória reiniciam com o processo e não substituem proteção no proxy de produção.
+Por padrão, um envio admite 60.000 caracteres, 12.000 tokens e 20 trechos de cerca de 600 tokens, com prazo total de 120 segundos. Há até dois trechos em paralelo por análise e três análises simultâneas. Configure `MAX_CHARS`, `MAX_TOKENS`, `MAX_CHUNKS`, `ANALYSIS_TIMEOUT_SECONDS`, `CONCURRENT_CHUNKS` e `CONCURRENT_REQUESTS`.
 
 As respostas individuais do teste ficam apenas em `sessionStorage` durante o preenchimento. O resultado agregado pode ficar em `localStorage` ou somente em memória, conforme escolha ao concluir. O histórico de análises fica em `sessionStorage` durante a sessão da aba, inclusive ao navegar pelo app ou recarregar a página. O corpo de `POST /api/analyze` contém somente `text` e `processing_level`; o servidor não recebe respostas, perfil ou comparação. A análise comum não é gravada no banco; o armazenamento ocorre quando o usuário confirma um report. O vocabulário do tokenizador está incluído no pacote, sem download durante requisições.
 
@@ -104,7 +104,7 @@ No site e na extensão, **Relatar problema na classificação** abre uma confirm
 
 A rota retorna `201` com `report_id`, `received_at` (UTC) e `status: "pending"` após confirmar a transação. Uma tentativa repetida com o mesmo UUID e conteúdo retorna `200` com o recibo original; conteúdo diferente com o mesmo UUID retorna `409`. A interface preserva o identificador em tentativas manuais enquanto o resultado estiver aberto, inclusive ao fechar e reabrir o modal. Editar o comentário após uma tentativa cria um novo report. Fechar o painel, recarregar ou trocar o resultado reinicia esse estado da interface; não há reenvio automático.
 
-SQLite cria o arquivo `app/api/data/reports.sqlite3` e a tabela `classification_reports` no primeiro report aceito. `REPORTS_DB_PATH` permite usar outro caminho persistente. Há limite de 2 MB para o corpo, os limites configurados de texto/trechos e `REPORTS_HOURLY_REQUESTS=60` tentativas válidas por hora no processo, independentemente do orçamento de análises. Falha de armazenamento retorna `503`, sem confirmar sucesso ou expor conteúdo. A base é ignorada pelo Git e não é servida pelo frontend.
+SQLite cria o arquivo `app/api/data/reports.sqlite3` e a tabela `classification_reports` no primeiro report aceito. `REPORTS_DB_PATH` permite usar outro caminho persistente. Há limite de 2 MB para o corpo, os limites configurados de texto/trechos e `REPORTS_HOURLY_REQUESTS=60` tentativas válidas por hora no processo. Falha de armazenamento retorna `503`, sem confirmar sucesso ou expor conteúdo. A base é ignorada pelo Git e não é servida pelo frontend.
 
 Para exportar reports pendentes em JSONL, execute na pasta `app/api`:
 
@@ -116,6 +116,18 @@ python scripts/export_reports.py --output reports.jsonl
 A exportação abre o banco somente para leitura e recusa sobrescrever uma saída existente. A equipe consulta os dados localmente; não existe rota pública de listagem. O status inicial é `pending`; um painel e fluxo de revisão ficam para uma etapa posterior. Limpar histórico, dados locais ou desinstalar a extensão não apaga reports já enviados. Configure retenção, acesso restrito e backup do banco e das exportações conforme o ambiente antes da distribuição pública; o limite por processo deve ser acompanhado pela proteção do serviço publicado.
 
 O texto enviado vai para TypeSafe no modo baixo, TypeSafe e eventualmente o provedor LLM configurado no médio, ou o provedor LLM configurado no alto. Maritaca é o padrão; Gemini pode ser configurado. A checagem semântica de evidências também usa TypeSafe no modo alto quando habilitada. A aplicação não controla a retenção feita por esses provedores. Antes da publicação, revise políticas, contratos, transferência internacional, HTTPS, configuração do proxy e logs de infraestrutura. O corte de 16 trechos válidos por eixo para evidência suficiente é uma escolha metodológica do notebook, mantida aqui mesmo em textos curtos.
+
+## Organização do site e da extensão
+
+O painel da extensão separa a sessão e as capturas (`useExtensionSession`), o perfil local (`useExtensionProfile`) e o envio de análises (`useExtensionAnalysis`). Os componentes de histórico, seleção pendente e perfil ficam em `extension/src/sidepanel/components`. O site separa as regras e a persistência do questionário em `quizSession.ts`, o estado React em `useQuizSession` e as telas de pergunta e revisão em componentes próprios.
+
+Site e extensão compartilham a consulta de capacidades da API, as ações dos resultados, os componentes de evidências e os campos de configuração do Lab. Esses componentes ficam em `shared/src/components`, com os detalhes de evidências em `evidence/` e os parâmetros do Lab em `experiment/`.
+
+## Organização do pipeline
+
+Em `api/app/pipeline`, `domain.py` concentra as decisões de relevância, polaridade e revisão. As rubricas ficam em `rubrics.py`, a leitura de probabilidades em `probabilities.py` e a conferência literal de citações em `quotes.py`. `strategies.py` coordena JEV e LLM; `evidence.py` separa busca de citações e auditoria semântica; `aggregation.py` reúne as estimativas e os diagnósticos por eixo. Os consumidores importam diretamente as funções dos módulos responsáveis, usando os nomes atuais.
+
+Os testes de paridade comparam as regras com o notebook, incluindo empates, arredondamento das probabilidades e escalas com códigos arbitrários. `python scripts/replicate_notebook_scales.py`, executado na raiz do projeto, agora exporta referências para `app/api/.runtime/notebook-reference`, sem sobrescrever o pipeline refatorado. Use `--output-dir` para outro diretório de referência. Incorpore mudanças das regras nos módulos da API e execute os testes de paridade. O sentenciador continua sendo gerado por `scripts/replicate_sentence_rules.py` a partir de `tcc_lib/segmentacao.py`.
 
 ## Testar
 

@@ -1,7 +1,7 @@
-import config from '../../../api/analysis-config.json'
+import config from '../../../api/analysis-config.json' with { type: 'json' }
 import type { OrdinalScale } from '../domain/ordinalScale'
 
-// Tests derive their data from the same definition file as the API.
+// Os testes obtêm seus dados do mesmo arquivo de definições usado pela API.
 const nine = structuredClone(config.escala) as OrdinalScale
 const five = structuredClone(nine)
 const indices = [0, 2, 4, 6, 8]

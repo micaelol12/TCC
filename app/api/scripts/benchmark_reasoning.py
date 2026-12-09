@@ -25,7 +25,7 @@ sys.path.insert(0, str(API))
 
 from app.experiment_config import PIPELINE_VERSION
 from app.pipeline.rubrics import AXIS_SPECS
-from app.pipeline.strategies import classify_chunk, empty, jev_decisions
+from app.pipeline.strategies import abstained_decision, classify_chunk, jev_decisions
 
 TRACE = ContextVar("benchmark_trace")
 
@@ -41,7 +41,7 @@ def arms_for(config, thresholds):
 
 
 def split_questions(questions, seed):
-    """Split by question, stratified by its largest absolute reference effect."""
+    """Divide por pergunta, com estratificação pelo maior efeito de referência em valor absoluto."""
     groups = defaultdict(list)
     for q in questions:
         primary = max(q["effect"], key=lambda axis: abs(q["effect"][axis]))
@@ -120,7 +120,7 @@ def summarize(rows):
 
 
 def paired_intervals(rows, seed, samples=2000):
-    """Bootstrap paired questions; axes/repetitions of a question stay together."""
+    """Reamostra perguntas pareadas por bootstrap; os eixos e as repetições de cada pergunta permanecem juntos."""
     grouped = defaultdict(dict)
     for r in rows:
         labeled = [a for a in r["axes"] if a["target"] is not None]
@@ -289,7 +289,7 @@ async def execute_case(q, arm, repeat, split, jev, llm, questions, settings):
                 timeout=settings.timeout_seconds)
         except asyncio.TimeoutError:
             timeout = True
-            decisions = {axis: empty("falha_timeout") for axis in AXIS_SPECS}
+            decisions = {axis: abstained_decision("falha_timeout") for axis in AXIS_SPECS}
             calls = {provider: int(count > 0) for provider, count in trace["http_attempts"].items()}
             models = []
         return {"type": "result", "question_id": q["id"], "text": q["question"], "arm": name, "mode": mode,

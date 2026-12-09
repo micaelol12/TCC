@@ -60,7 +60,8 @@ Na raiz, com as dependências de pesquisa instaladas:
 ```powershell
 .venv/Scripts/python.exe scripts/check_local_notebook_demos.py
 .venv/Scripts/python.exe scripts/validate_notebook_scales.py
-.venv/Scripts/python.exe analise_jev_llm/test_evidencias_pipeline.py
+.venv/Scripts/python.exe -m unittest discover -s tests -t .
+.venv/Scripts/python.exe -m tests.test_evidencias_pipeline
 ```
 
 Em `app/api`: `python -m unittest discover -s tests -v`. Os testes de paridade carregam o notebook e, portanto, usam também as dependências de pesquisa da raiz. Em `app`: `npm test`, `npm run build`, `npm run build:lab` e `npm run test:lab`.

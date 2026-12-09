@@ -19,7 +19,7 @@ from app.lab_credentials import effective_keys
 from starlette.requests import Request
 from app.execution_store import recover_interrupted
 from app.pipeline.gemini import GeminiClient
-from app.pipeline.strategies import schema_for
+from app.pipeline.validation import schema_for
 from test_experiments import lab_settings
 from test_pipeline import FakeLlm, llm_payload, TEXT, AXES
 
@@ -36,8 +36,6 @@ class LabKeysAndStoreTests(unittest.TestCase):
         self.patches = [patch.object(module, 'settings', self.settings) for module in (main_module, route_module, key_module)]
         for item in self.patches:
             item.start()
-        route_module.recent_requests.clear()
-        route_module.daily['calls'] = 0
         with lock:
             sessions.clear()
         self.client = TestClient(app).__enter__()

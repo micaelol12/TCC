@@ -100,7 +100,7 @@ try {
   const before = requests.length
   await new Promise(resolveDelay => setTimeout(resolveDelay, 100))
   assert.equal(requests.length, before, 'Não deve haver reenvio automático')
-  // Native browser storage, separate windows, same installed extension.
+  // Armazenamento nativo do navegador, janelas separadas e a mesma extensão instalada.
   const secondOpened = context.waitForEvent('page')
   await page.evaluate(url => chrome.windows.create({ url }), url)
   const second = await secondOpened
@@ -136,6 +136,7 @@ try {
   assert.equal(await input.inputValue(), 'Próximo trecho, sem substituir a análise.')
   await page.getByRole('button', { name: 'Limpar histórico e rascunhos' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Sim, limpar histórico e rascunhos', exact: true }).click()
+  await page.getByRole('dialog').waitFor({ state: 'hidden' })
   assert.equal(await input.inputValue(), '')
   await page.reload(); await input.waitFor(); assert.equal(await input.inputValue(), '')
   await input.fill('x'.repeat(60001))

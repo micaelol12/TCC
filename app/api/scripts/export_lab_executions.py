@@ -1,4 +1,4 @@
-"""Read-only export of all Lab executions, including failures and cancellations."""
+"""Exportação somente para leitura de todas as execuções do Lab, incluindo falhas e cancelamentos."""
 import argparse
 from contextlib import closing
 import json

@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 import { analysisFixture, capabilities } from '../shared/src/testing/fixtures.ts'
 import { writeUsabilityReport } from './usability-report.mjs'
 
-// Isolated browser profile, built UI and mocked API: no user data or provider calls.
+// Perfil de navegador isolado, interface compilada e API simulada: sem dados do usuário nem chamadas aos provedores.
 const output = resolve('test-results')
 mkdirSync(output, { recursive: true })
 const headed = process.argv.includes('--headed')
@@ -141,7 +141,7 @@ try {
   await page.getByRole('link', { name: 'Meu resultado', exact: true }).click()
   assert((await page.locator('main').innerText()).includes('ainda não concluiu'))
 
-  // Storage unavailable: warn, preserve in-memory navigation, and avoid reviving stale data.
+  // Armazenamento indisponível: avisa, preserva a navegação em memória e evita restaurar dados desatualizados.
   const blocked = await context.newPage()
   blocked.on('pageerror', error => errors.push(error.message))
   await blocked.addInitScript(() => {

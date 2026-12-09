@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
-// Canonical LF bytes keep the instrument hash stable in Windows checkouts.
+// Os bytes canônicos de quebra de linha LF mantêm o hash do instrumento estável nas cópias de trabalho do Windows.
 const content = readFileSync(new URL('../../shared/src/data/questions.json', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 const scoring = readFileSync(new URL('../../shared/src/domain/quizScoring.ts', import.meta.url), 'utf8')
 const hash = createHash('sha256').update(content).digest('hex')

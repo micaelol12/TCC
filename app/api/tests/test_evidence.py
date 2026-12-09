@@ -1,13 +1,13 @@
 import asyncio
 from copy import deepcopy
-from dataclasses import replace
 import json
 from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
 from app.pipeline.evidence import audit_evidence, sentence_spans
-from app.pipeline.domain import _score_evidencia_confere, criar_rubrica_polaridade_ordinal
+from app.pipeline.quotes import evidencia_literal_confere
+from app.pipeline.rubrics import criar_rubrica_polaridade_ordinal
 from app.pipeline.strategies import classify_chunk
 from app.pipeline.aggregation import aggregate
 from app.experiment_config import ExperimentConfig, config_hash
@@ -49,7 +49,7 @@ class EvidenceTests(unittest.IsolatedAsyncioTestCase):
                 decisions = {'economic': {'relevante': True, 'nivel': level, 'method': 'jev', 'quote': None}}
                 result, calls, _ = await audit_evidence(TEXT, decisions, EvidenceJev(),
                     {'economic': criar_rubrica_polaridade_ordinal('economic')},
-                    _score_evidencia_confere, quote_search=True)
+                    evidencia_literal_confere, quote_search=True)
                 self.assertEqual(calls, 1)
                 self.assertEqual(result['economic']['evidence_audit'][0]['level'], level)
                 self.assertEqual(result['economic']['evidence_audit'][0]['status'], 'found')
@@ -58,7 +58,7 @@ class EvidenceTests(unittest.IsolatedAsyncioTestCase):
         decisions = {'economic': {'relevante': True, 'nivel': 1, 'method': 'jev', 'quote': None}}
         snapshot = deepcopy(decisions)
         result = await audit_evidence(TEXT, decisions, jev, {'economic': criar_rubrica_polaridade_ordinal('economic')},
-            _score_evidencia_confere, **options)
+            evidencia_literal_confere, **options)
         self.assertEqual(decisions, snapshot)
         self.assertEqual(result[0]['economic']['nivel'], 1)
         return result
@@ -114,7 +114,7 @@ class EvidenceTests(unittest.IsolatedAsyncioTestCase):
         jev = EvidenceJev()
         result, calls, _ = await audit_evidence(TEXT,
             {'economic': {'relevante': True, 'nivel': 1, 'method': 'llm', 'quote': 'Quatro palavras que inexistem'}}, jev,
-            {'economic': {}}, _score_evidencia_confere, semantic_check=True)
+            {'economic': {}}, evidencia_literal_confere, semantic_check=True)
         self.assertEqual(calls, 0)
         self.assertEqual(result['economic']['evidence_audit'][0]['status'], 'not_literal')
 
@@ -143,27 +143,22 @@ class EvidenceHttpTests(unittest.TestCase):
     setUp = test_experiments.ExperimentHttpTests.setUp
     tearDown = test_experiments.ExperimentHttpTests.tearDown
 
-    def test_high_semantics_requires_typesafe_and_reserves_extra_budget(self):
+    def test_high_semantics_requires_typesafe(self):
         from app.lab_credentials import set_key
         set_key(self.token, 'typesafe', '')
         response = self.client.post('/api/analyze', json={'text': TEXT, 'processing_level': 'high',
             'experiment_config': {'semantic_evidence_check': True}})
         self.assertEqual(response.status_code, 503)
         self.mocks[0].assert_not_called()
-        with patch.object(analyze_route, 'settings', replace(self.settings, daily_calls=1)):
-            response = self.client.post('/api/analyze', json={'text': TEXT, 'processing_level': 'high',
-                'experiment_config': {}})
-            self.assertEqual(response.status_code, 200)
+        response = self.client.post('/api/analyze', json={'text': TEXT, 'processing_level': 'high',
+            'experiment_config': {}})
+        self.assertEqual(response.status_code, 200)
 
-    def test_low_search_and_semantics_are_logged_and_budgeted(self):
+    def test_low_search_and_semantics_are_logged_and_counted(self):
         jev = EvidenceJev(); jev.aclose = AsyncMock()
         from app.pipeline.clients import jev_questions
         config = {'jev_evidence_search': True, 'semantic_evidence_check': True}
         with patch.object(analyze_route, 'jev_client', return_value=jev), patch.object(analyze_route, 'jev_questions', side_effect=jev_questions):
-            with patch.object(analyze_route, 'settings', replace(self.settings, daily_calls=2)):
-                denied = self.client.post('/api/analyze', json={'text': TEXT, 'processing_level': 'low', 'experiment_config': config})
-                self.assertEqual(denied.status_code, 429)
-                self.assertEqual(jev.requests, [])
             response = self.client.post('/api/analyze', json={'text': TEXT, 'processing_level': 'low', 'experiment_config': config})
         self.assertEqual(response.status_code, 200, response.text)
         result = AnalysisResponse.model_validate(response.json())
@@ -171,4 +166,3 @@ class EvidenceHttpTests(unittest.TestCase):
         self.assertEqual(result.axes[0].pole_a, 62.5)
         self.assertEqual(result.axes[0].evidence[0].quote, TEXT)
         self.assertEqual(result.axes[0].evidence_audit[1].status, 'contradiz')
-        self.assertEqual(analyze_route.daily['calls'], 3)

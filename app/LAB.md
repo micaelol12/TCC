@@ -133,7 +133,7 @@ npm run test:lab -- edge
 .venv/Scripts/python.exe -m unittest discover -s tests -v
 
 # Raiz do TCC: compila o notebook e exercita apenas demonstrações simuladas
-.venv/Scripts/python.exe analise_jev_llm/test_evidencias_pipeline.py
+.venv/Scripts/python.exe -m tests.test_evidencias_pipeline
 
 # Raiz: escalas de cinco/nove/sete níveis, sem provedores
 .venv/Scripts/python.exe scripts/check_local_notebook_demos.py

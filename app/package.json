@@ -25,6 +25,7 @@
     "preview:usability": "node scripts/preview-usability.mjs",
     "test:reports": "node scripts/test-reports-browser.mjs",
     "test:profile-transfer": "node scripts/test-profile-transfer-browser.mjs",
+    "test:profile-import": "node scripts/test-profile-import-browser.mjs",
     "check:questions": "node web/scripts/check-questions.mjs",
     "package:extension": "npm run package --workspace=8values-extension"
   },

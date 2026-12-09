@@ -17,7 +17,7 @@ const errors = []
 const hash = readFileSync(resolve('shared/src/domain/quizScoring.ts'), 'utf8').match(/QUESTION_HASH = '([^']+)'/)[1]
 const profile = { schema_version: 1, question_hash: hash, completed_at: new Date().toISOString(), scores: { economic: 25, diplomatic: 50, state: 75, society: 100 } }
 try {
-  // Serve the built website at its configured origin, without depending on a dev server.
+  // Disponibiliza o site compilado na origem configurada, sem depender de um servidor de desenvolvimento.
   await context.route(/http:\/\/127\.0\.0\.1:517[34]\//, async route => {
     const pathname = new URL(route.request().url()).pathname
     const asset = pathname.startsWith('/assets/')
@@ -41,7 +41,7 @@ try {
   }, profile)
   await website.goto('http://127.0.0.1:5173/resultado')
   const read = () => panel.evaluate(async () => ({ local: await chrome.storage.local.get('8values-profile-local-v1'), session: await chrome.storage.session.get('8values-profile-session-v1') }))
-  // Opening the result never transfers it automatically.
+  // A abertura do resultado nunca o transfere automaticamente.
   assert.deepEqual(await read(), { local: {}, session: {} })
   await website.getByRole('button', { name: 'Usar resultado na extensão', exact: true }).click()
   await website.getByRole('status').filter({ hasText: 'Resultado salvo na extensão!' }).waitFor()
@@ -54,14 +54,14 @@ try {
   await website.screenshot({ path: resolve(output, `${target}-profile-transfer.png`), fullPage: true })
   await website.setViewportSize({ width: 390, height: 844 })
   assert(await website.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Layout deve caber em celular.')
-  // Replacing the profile also persists without an extra checkbox.
+  // A substituição do perfil também é persistida sem uma caixa de seleção adicional.
   const replacement = { ...profile, scores: { ...profile.scores, economic: 80 } }
   await website.evaluate(profile => localStorage.setItem('values-profile-v1', JSON.stringify(profile)), replacement)
   await website.reload()
   await website.getByRole('button', { name: 'Usar resultado na extensão', exact: true }).click()
   await website.getByRole('status').filter({ hasText: 'Resultado salvo na extensão!' }).waitFor()
   assert.deepEqual(await read(), { local: { '8values-profile-local-v1': replacement }, session: {} })
-  // Same host, wrong port: no bridge, useful failure message, no writes.
+  // Mesmo host, porta incorreta: sem ponte, mensagem de falha útil e nenhuma gravação.
   await website.goto('http://127.0.0.1:5174/resultado')
   await website.getByRole('button', { name: 'Usar resultado na extensão', exact: true }).click()
   await website.getByRole('alert').filter({ hasText: 'A extensão não respondeu' }).waitFor()
